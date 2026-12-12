@@ -4,6 +4,7 @@ import '@plantuml/core/openiconic.js';
 import '@plantuml/core/emoji.js';
 import { renderToString } from '@plantuml/core/plantuml.js';
 import { createHydrator } from './hydrator';
+import { initStandalonePreview } from './standalone';
 import { observeThemeChanges } from './themeObserver';
 
 interface PlantUmlGlobals {
@@ -37,6 +38,7 @@ globals.PLANTUML_STDLIB_LOADER = (url, ok, err) => {
 const hydrator = createHydrator(renderToString);
 
 function boot(): void {
+  initStandalonePreview(hydrator);
   hydrator.hydrateAll();
   observeThemeChanges(() => {
     hydrator.hydrateAll();

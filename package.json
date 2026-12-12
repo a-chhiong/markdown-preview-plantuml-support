@@ -34,10 +34,101 @@
     "offline"
   ],
   "activationEvents": [
-    "onLanguage:markdown"
+    "onLanguage:markdown",
+    "onLanguage:plantuml"
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "languages": [
+      {
+        "id": "plantuml",
+        "aliases": [
+          "PlantUML",
+          "plantuml"
+        ],
+        "extensions": [
+          ".puml",
+          ".plantuml",
+          ".wsd",
+          ".pu",
+          ".iuml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "markdownPreviewKit.plantuml.showPreviewToSide",
+        "title": "Open Preview to the Side",
+        "category": "PlantUML",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.showPreview",
+        "title": "Open Preview",
+        "category": "PlantUML",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.showSource",
+        "title": "Show Source",
+        "category": "PlantUML",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.exportSvg",
+        "title": "Export SVG",
+        "category": "PlantUML",
+        "icon": "$(export)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownPreviewKit.plantuml.showPreviewToSide",
+          "when": "editorLangId == 'plantuml' && !notebookEditorFocused",
+          "alt": "markdownPreviewKit.plantuml.showPreview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.exportSvg",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.showSource",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "markdownPreviewKit.plantuml.showPreviewToSide",
+          "when": "editorLangId == 'plantuml'",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "markdownPreviewKit.plantuml.showPreviewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorFocus && editorLangId == 'plantuml' && !notebookEditorFocused"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.showPreview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "!terminalFocus && editorFocus && editorLangId == 'plantuml' && !notebookEditorFocused"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.showSource",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "!terminalFocus && activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+      }
+    ],
     "markdown.markdownItPlugins": true,
     "markdown.previewScripts": [
       "./dist/preview.js"

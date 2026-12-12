@@ -6,6 +6,10 @@ import { applyGithubMarkdownPlugin } from './github/markdownPlugin';
 import { ConflictNotifier, SUPPRESSED_CONFLICT_IDS_KEY } from './plantuml/conflictDetector';
 import { createVsCodeWatcherFactory, IncludeWatcherManager } from './plantuml/includeWatcher';
 import { applyPlantUmlPlugin } from './plantuml/markdownPlugin';
+import {
+  isPlantUmlDocument,
+  PlantUmlStandalonePreviewManager,
+} from './plantuml/standalonePreview';
 
 function refreshMarkdownPreview(): void {
   void vscode.commands.executeCommand('markdown.preview.refresh');
@@ -14,11 +18,25 @@ function refreshMarkdownPreview(): void {
 export function activate(context: vscode.ExtensionContext): {
   extendMarkdownIt: (md: MarkdownIt) => MarkdownIt;
 } {
+  let standalonePreview: PlantUmlStandalonePreviewManager | undefined;
+
+  function refreshAllPreviews(): void {
+    refreshMarkdownPreview();
+    standalonePreview?.refreshIfOpen();
+  }
+
   const watcherManager = new IncludeWatcherManager(
     createVsCodeWatcherFactory(vscode),
-    refreshMarkdownPreview,
+    refreshAllPreviews,
   );
   context.subscriptions.push(watcherManager);
+
+  standalonePreview = new PlantUmlStandalonePreviewManager(
+    vscode,
+    context.extensionUri,
+    watcherManager,
+  );
+  context.subscriptions.push(standalonePreview);
 
   context.subscriptions.push(
     vscode.workspace.onDidCloseTextDocument((doc) => {
@@ -40,11 +58,44 @@ export function activate(context: vscode.ExtensionContext): {
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration('markdownPreviewKit')) {
-        refreshMarkdownPreview();
+        refreshAllPreviews();
         if (event.affectsConfiguration('markdownPreviewKit.plantuml.enabled')) {
           void conflictNotifier.checkAndNotify();
         }
       }
+    }),
+  );
+
+  context.subscriptions.push(
+    vscode.workspace.onDidChangeTextDocument((event) => {
+      standalonePreview?.handleDocumentChanged(event.document);
+    }),
+  );
+
+  context.subscriptions.push(
+    vscode.window.onDidChangeActiveTextEditor((editor) => {
+      standalonePreview?.handleActiveEditorChanged(editor);
+    }),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.showPreviewToSide', async (resourceUri?: vscode.Uri) => {
+      const doc = await resolveTargetPlantUmlDocument(resourceUri);
+      if (doc) {
+        await standalonePreview?.showPreview(doc, vscode.ViewColumn.Beside);
+      }
+    }),
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.showPreview', async (resourceUri?: vscode.Uri) => {
+      const doc = await resolveTargetPlantUmlDocument(resourceUri);
+      if (doc) {
+        await standalonePreview?.showPreview(doc, vscode.ViewColumn.Active);
+      }
+    }),
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.showSource', async () => {
+      await standalonePreview?.showSource();
+    }),
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.exportSvg', async () => {
+      await standalonePreview?.requestExportSvg();
     }),
   );
 
@@ -79,3 +130,21 @@ export function activate(context: vscode.ExtensionContext): {
 }
 
 export function deactivate(): void {}
+
+async function resolveTargetPlantUmlDocument(
+  resourceUri?: vscode.Uri,
+): Promise<vscode.TextDocument | undefined> {
+  if (resourceUri) {
+    try {
+      return await vscode.workspace.openTextDocument(resourceUri);
+    } catch {
+      return undefined;
+    }
+  }
+  const activeDoc = vscode.window.activeTextEditor?.document;
+  if (activeDoc && isPlantUmlDocument(activeDoc)) {
+    return activeDoc;
+  }
+  void vscode.window.showInformationMessage('Open a PlantUML (.puml) file to preview it.');
+  return undefined;
+}

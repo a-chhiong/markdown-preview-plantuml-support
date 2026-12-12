@@ -23,6 +23,14 @@ A lightweight, **100% offline** companion extension to VS Code's built-in Markdo
 | **Live Theme Switching** | Adapts to Light, Dark, and High-Contrast (Dark & Light) themes (`!theme` > `defaultTheme` > `autoDarkMode`). |
 | **Local `!include` & Refresh** | Workspace-confined `!include*`, `!includesub`, and `!theme ... from` resolution with auto-refresh on `.puml` edits. |
 
+### Standalone PlantUML Files
+
+| Feature | Details |
+| --- | --- |
+| **Side-by-Side Preview** | Preview `.puml`, `.plantuml`, `.wsd`, `.pu`, and `.iuml` files directly via `Ctrl+K V` / `Cmd+K V`, `Ctrl+Shift+V` / `Cmd+Shift+V`, or the editor title preview button. |
+| **Live Refresh & Includes** | Debounced live updates on `.puml` edits and watched `!include` changes using the same offline TeaVM + `wasm2js` engine. |
+| **Zoom & Export SVG** | Built-in zoom controls (`25%`–`400%`) and one-click vector **Export SVG** from the preview toolbar or editor title bar. |
+
 ### GitHub Markdown Extras
 
 | Feature | Details |
@@ -130,7 +138,7 @@ npm run package     # Produces local .vsix package
 ### Live Isolated VS Code Testing
 Use the **Run Extension (Isolated Dev Host)** configuration in `.vscode/launch.json` (`F5`), which passes `--disable-extensions` so only this extension and VS Code's built-in `markdown-language-features` run in the dev window—leaving your global VS Code profile and any existing PicoWeb-connected extensions untouched.
 
-Open `examples/showcase.md` in preview (`Ctrl+Shift+V` / `Cmd+Shift+V`), then check `Developer: Open Webview Developer Tools` to confirm:
+Open `examples/showcase.md` (or a standalone `.puml` file) in preview (`Ctrl+Shift+V` / `Cmd+Shift+V`), then check `Developer: Open Webview Developer Tools` to confirm:
 - Markdown Preview Security remains on **Strict**.
 - PlantUML diagrams render inside `.puml-preview` → `#shadow-root` → `.puml-stage` → inline `<svg>`.
 - GitHub Alerts, task lists, footnotes, and emoji shortcodes render cleanly in both Light and Dark themes.

@@ -141,3 +141,74 @@ ol.task-list-container > .task-list-item .task-list-item-checkbox {
 .footnote-backref {
   margin-left: 0.25em;
 }
+
+/* Standalone PlantUML Preview */
+body[data-mpk-mode="standalone"] {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--vscode-editor-background, #ffffff);
+  color: var(--vscode-editor-foreground, #1f2328);
+  font-family: var(--vscode-font-family, system-ui, -apple-system, sans-serif);
+}
+
+body[data-mpk-mode="standalone"] .mpk-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background, #f3f3f3));
+  border-bottom: 1px solid var(--vscode-editorWidget-border, rgba(128, 128, 128, 0.25));
+}
+
+body[data-mpk-mode="standalone"] .mpk-toolbar-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-mpk-mode="standalone"] .mpk-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+body[data-mpk-mode="standalone"] .mpk-btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  background: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, 0.16));
+  color: var(--vscode-button-secondaryForeground, inherit);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+body[data-mpk-mode="standalone"] .mpk-btn:hover {
+  background: var(--vscode-button-secondaryHoverBackground, rgba(128, 128, 128, 0.28));
+}
+
+body[data-mpk-mode="standalone"] .mpk-btn-primary {
+  background: var(--vscode-button-background, #0074bd);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+body[data-mpk-mode="standalone"] .mpk-btn-primary:hover {
+  background: var(--vscode-button-hoverBackground, #005f9e);
+}
+
+body[data-mpk-mode="standalone"] .mpk-stage-container {
+  padding: 1rem 1.25rem 2rem;
+  overflow: auto;
+}
+
+body[data-mpk-mode="standalone"] .mpk-diagram-card {
+  margin: 0 0 1.25rem;
+}
