@@ -15,7 +15,7 @@
   },
   "homepage": "https://github.com/a-chhiong/MarkdownPreviewKit#readme",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.150.0"
   },
   "categories": [
     "Visualization",
@@ -134,7 +134,7 @@
     "@plantuml/core": "1.2026.10",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^22.10.0",
-    "@types/vscode": "1.85.0",
+    "@types/vscode": "1.150.0",
     "@vscode/vsce": "^4.1.1",
     "binaryen": "132.0.0",
     "esbuild": "^0.28.2",
