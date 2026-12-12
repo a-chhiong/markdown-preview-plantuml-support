@@ -6,7 +6,7 @@
 ._*
 
 # Custom folder icons
-Icon
+Icon
 
 # Volume root files
 .DocumentRevisions-V100
@@ -451,3 +451,73 @@ playground.xcworkspace
 
 # Swift Package Manager
 # Package.resolved
+
+### Secrets, Credentials & Sensitive Files
+# Environment & dotenv files
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.env
+!*.example.env
+.envrc
+
+# Private keys, certificates & keyrings
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.p7b
+*.ppk
+*.gpg
+*.asc
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+
+# Credentials, tokens & auth configs
+.secrets
+.secrets.*
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+.credentials
+.credentials.*
+credentials.json
+credentials.yaml
+credentials.yml
+*service-account*.json
+auth.json
+.token*
+*.token
+.npmrc
+.netrc
+.pypirc
+.vsce
+.vsce-pat*
+*.pat
+
+# Local databases, dumps & backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+
+# Local VS Code release checksums (*.vsix already ignored above)
+*.vsix.sha256
+
+### AI Agents & Local Tooling
+.agents
+.claude/
+.cursor/
+.codex/
+.gemini/
+.mcp.json

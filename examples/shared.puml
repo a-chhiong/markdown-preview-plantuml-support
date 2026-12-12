@@ -1,0 +1,13 @@
+' Shared PlantUML definitions for examples/showcase.md
+' Supports both full `!include ./shared.puml` and `!includesub ./shared.puml!<ID>`
+
+!startsub ACTORS
+actor User
+participant "VS Code\nMarkdown Preview" as Preview
+participant "Extension Host" as Host
+participant "PlantUML Core\n(no-wasm)" as Engine
+!endsub
+
+!startsub FOOTER
+footer Shared footer included from examples/shared.puml test changing!!!!!!!!!!
+!endsub

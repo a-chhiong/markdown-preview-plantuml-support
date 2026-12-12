@@ -1,0 +1,112 @@
+name: Release
+
+# Two-step manual release: NEVER runs automatically on ordinary pushes to main.
+# Triggered only when a maintainer explicitly pushes a `v*.*.*` tag or runs workflow_dispatch.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build & Publish GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Resolve and validate release version
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          pkg_version=$(node -p "require('./package.json').version")
+          tag="v${pkg_version}"
+          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            if [[ "${GITHUB_REF_NAME}" != "${tag}" ]]; then
+              echo "ERROR: Tag ${GITHUB_REF_NAME} does not match package.json version ${tag}" >&2
+              exit 1
+            fi
+          fi
+          echo "version=${pkg_version}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
+
+      - name: Ensure release does not already exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.meta.outputs.tag }} already exists; aborting to avoid overwrite." >&2
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build & run Strict-CSP / size gate
+        run: npm run build
+
+      - name: Run unit & engine smoke tests
+        run: npm test
+
+      - name: Package .vsix and generate SHA-256 checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run package
+          vsix="markdown-preview-kit-${{ steps.meta.outputs.version }}.vsix"
+          test -f "${vsix}"
+          size=$(wc -c < "${vsix}")
+          test "${size}" -le $((4 * 1024 * 1024))
+          sha256sum "${vsix}" > "${vsix}.sha256"
+          cat "${vsix}.sha256"
+
+      - name: Create git tag when triggered via workflow_dispatch
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ steps.meta.outputs.tag }}"
+          if ! git rev-parse "${tag}" >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "${tag}" -m "Release ${tag}"
+            git push origin "${tag}"
+          fi
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          vsix="markdown-preview-kit-${{ steps.meta.outputs.version }}.vsix"
+          gh release create "${{ steps.meta.outputs.tag }}" \
+            "${vsix}" \
+            "${vsix}.sha256" \
+            --title "${{ steps.meta.outputs.tag }}" \
+            --generate-notes

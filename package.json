@@ -1,0 +1,148 @@
+{
+  "name": "markdown-preview-kit",
+  "displayName": "Markdown Preview Kit",
+  "description": "100% offline PlantUML diagrams and GitHub Markdown extras (Alerts, Task Lists, Footnotes, Emoji) in VS Code's built-in Markdown preview.",
+  "version": "0.1.0",
+  "publisher": "a-chhiong",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/a-chhiong/MarkdownPreviewKit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/a-chhiong/MarkdownPreviewKit/issues"
+  },
+  "homepage": "https://github.com/a-chhiong/MarkdownPreviewKit#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "plantuml",
+    "puml",
+    "github",
+    "alerts",
+    "task-list",
+    "footnotes",
+    "emoji",
+    "preview",
+    "offline"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "markdown.markdownItPlugins": true,
+    "markdown.previewScripts": [
+      "./dist/preview.js"
+    ],
+    "markdown.previewStyles": [
+      "./dist/preview.css"
+    ],
+    "configuration": {
+      "title": "Markdown Preview Kit",
+      "properties": {
+        "markdownPreviewKit.plantuml.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable offline PlantUML diagram rendering in Markdown preview."
+        },
+        "markdownPreviewKit.plantuml.fenceLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "plantuml",
+            "puml"
+          ],
+          "description": "Fenced code block language identifiers rendered as PlantUML diagrams."
+        },
+        "markdownPreviewKit.plantuml.maxSvgSize": {
+          "type": "number",
+          "minimum": 0,
+          "default": 8192,
+          "description": "Maximum allowed rendered SVG width/height in pixels before failing safely (0 disables the limit)."
+        },
+        "markdownPreviewKit.plantuml.defaultTheme": {
+          "type": "string",
+          "default": "",
+          "description": "Fallback PlantUML !theme name applied when a diagram does not specify an explicit !theme directive."
+        },
+        "markdownPreviewKit.plantuml.autoDarkMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically render PlantUML diagrams in dark mode when VS Code uses a dark or high-contrast dark theme (unless overridden by !theme or defaultTheme)."
+        },
+        "markdownPreviewKit.plantuml.enableLocalIncludes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Resolve local !include, !include_once, !include_many, !includesub, and !theme ... from directives inside the workspace or document directory."
+        },
+        "markdownPreviewKit.plantuml.includeMaxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 8,
+          "description": "Maximum nesting depth for local !include resolution."
+        },
+        "markdownPreviewKit.github.alerts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render GitHub Alerts (> [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]) in Markdown preview."
+        },
+        "markdownPreviewKit.github.taskLists": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render GitHub-style task list checkboxes (- [ ], - [x]) in Markdown preview."
+        },
+        "markdownPreviewKit.github.footnotes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render GitHub-style footnotes ([^1], [^1]: ...) in Markdown preview."
+        },
+        "markdownPreviewKit.github.emoji": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render GitHub emoji shortcodes (:rocket:, :+1:, etc.) in Markdown preview."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck:host": "tsc --noEmit -p tsconfig.json",
+    "typecheck:preview": "tsc --noEmit -p tsconfig.preview.json",
+    "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
+    "typecheck": "npm run typecheck:host && npm run typecheck:preview && npm run typecheck:test",
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "test": "vitest run",
+    "vscode:prepublish": "npm run typecheck && npm run build && npm run check:bundle",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@mdit/plugin-alert": "^2.2.0",
+    "@mdit/plugin-footnote": "^1.3.0",
+    "@mdit/plugin-tasklist": "^1.3.1",
+    "@plantuml/core": "1.2026.10",
+    "@types/jsdom": "^28.0.0",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "binaryen": "132.0.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-emoji": "^3.1.0",
+    "terser": "5.51.4",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

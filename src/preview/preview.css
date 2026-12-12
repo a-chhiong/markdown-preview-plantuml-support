@@ -1,0 +1,143 @@
+.puml-preview {
+  display: block;
+  margin: 1em 0;
+  color: var(--vscode-descriptionForeground, inherit);
+  font-style: italic;
+}
+
+/* GitHub Alerts */
+.markdown-alert {
+  --mpk-alert-accent: #0969da;
+  --mpk-alert-bg: rgba(9, 105, 218, 0.06);
+  margin: 1em 0;
+  padding: 0.55em 1em;
+  border-left: 0.25em solid var(--mpk-alert-accent);
+  border-radius: 0 4px 4px 0;
+  background-color: var(--mpk-alert-bg);
+  color: inherit;
+}
+
+.markdown-alert > :first-child {
+  margin-top: 0;
+}
+
+.markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.35em;
+  font-weight: 600;
+  color: var(--mpk-alert-accent);
+  line-height: 1.4;
+}
+
+.markdown-alert-icon {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.markdown-alert-note {
+  --mpk-alert-accent: #0969da;
+  --mpk-alert-bg: rgba(9, 105, 218, 0.06);
+}
+
+.markdown-alert-tip {
+  --mpk-alert-accent: #1a7f37;
+  --mpk-alert-bg: rgba(26, 127, 55, 0.06);
+}
+
+.markdown-alert-important {
+  --mpk-alert-accent: #8250df;
+  --mpk-alert-bg: rgba(130, 80, 223, 0.06);
+}
+
+.markdown-alert-warning {
+  --mpk-alert-accent: #9a6700;
+  --mpk-alert-bg: rgba(154, 103, 0, 0.07);
+}
+
+.markdown-alert-caution {
+  --mpk-alert-accent: #d1242f;
+  --mpk-alert-bg: rgba(209, 36, 47, 0.06);
+}
+
+body.vscode-dark .markdown-alert-note,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .markdown-alert-note {
+  --mpk-alert-accent: #4493f8;
+  --mpk-alert-bg: rgba(68, 147, 248, 0.1);
+}
+
+body.vscode-dark .markdown-alert-tip,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .markdown-alert-tip {
+  --mpk-alert-accent: #3fb950;
+  --mpk-alert-bg: rgba(63, 185, 80, 0.1);
+}
+
+body.vscode-dark .markdown-alert-important,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .markdown-alert-important {
+  --mpk-alert-accent: #ab7df8;
+  --mpk-alert-bg: rgba(171, 125, 248, 0.1);
+}
+
+body.vscode-dark .markdown-alert-warning,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .markdown-alert-warning {
+  --mpk-alert-accent: #d29922;
+  --mpk-alert-bg: rgba(210, 153, 34, 0.1);
+}
+
+body.vscode-dark .markdown-alert-caution,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .markdown-alert-caution {
+  --mpk-alert-accent: #f85149;
+  --mpk-alert-bg: rgba(248, 81, 73, 0.1);
+}
+
+body.vscode-high-contrast .markdown-alert {
+  border-top: 1px solid var(--vscode-contrastBorder, transparent);
+  border-right: 1px solid var(--vscode-contrastBorder, transparent);
+  border-bottom: 1px solid var(--vscode-contrastBorder, transparent);
+}
+
+/* GitHub Task Lists */
+ul.task-list-container {
+  list-style-type: none;
+  padding-left: 1.5em;
+}
+
+.task-list-item-checkbox {
+  vertical-align: middle;
+  accent-color: var(--vscode-focusBorder, #0969da);
+  cursor: default;
+}
+
+ul.task-list-container > .task-list-item .task-list-item-checkbox {
+  margin: 0 0.45em 0.15em -1.35em;
+}
+
+ol.task-list-container > .task-list-item .task-list-item-checkbox {
+  margin: 0 0.4em 0.15em 0;
+}
+
+/* Footnotes */
+.footnotes-sep {
+  border: none;
+  border-top: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.35));
+  margin: 1.75em 0 1em;
+}
+
+.footnotes {
+  font-size: 0.9em;
+  color: var(--vscode-descriptionForeground, inherit);
+}
+
+.footnote-ref a,
+.footnote-backref {
+  text-decoration: none;
+}
+
+.footnote-backref {
+  margin-left: 0.25em;
+}

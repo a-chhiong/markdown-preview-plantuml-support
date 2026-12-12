@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck (host, preview, tests)
+        run: npm run typecheck
+
+      - name: Build & run Strict-CSP / size gate
+        run: npm run build
+
+      - name: Run unit & engine smoke tests
+        run: npm test
+
+  package:
+    name: Package preview VSIX
+    needs: verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundles
+        run: npm run build
+
+      - name: Package .vsix
+        run: npm run package
+
+      - name: Verify .vsix contents and size ceiling
+        shell: bash
+        run: |
+          set -euo pipefail
+          vsix=(*.vsix)
+          test -f "${vsix[0]}"
+          size=$(wc -c < "${vsix[0]}")
+          echo "Packaged ${vsix[0]} (${size} bytes)"
+          test "${size}" -le $((4 * 1024 * 1024))
+          unzip -l "${vsix[0]}"
+          if unzip -l "${vsix[0]}" | grep -qE 'extension/(src|test|docs|examples|scripts|\.agents|node_modules)/|assets/.*\.svg$'; then
+            echo "ERROR: Unexpected dev files leaked into .vsix" >&2
+            exit 1
+          fi
+
+      - name: Upload preview .vsix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vsix-preview
+          path: "*.vsix"
+          retention-days: 14
