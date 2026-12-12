@@ -59,8 +59,8 @@
     "grammars": [
       {
         "language": "plantuml",
-        "scopeName": "source.plantuml",
-        "path": "./syntaxes/plantuml.tmLanguage.json"
+        "scopeName": "source.wsd",
+        "path": "./syntaxes/plantuml.tmLanguage"
       },
       {
         "scopeName": "markdown.plantuml.codeblock",

@@ -289,8 +289,28 @@ describe('standalonePreview', () => {
     for (const grammar of grammars) {
       const fullPath = path.join(repoRoot, grammar.path!);
       expect(fs.existsSync(fullPath)).toBe(true);
-      const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8')) as { scopeName?: string };
-      expect(parsed.scopeName).toBe(grammar.scopeName);
+      const raw = fs.readFileSync(fullPath, 'utf8');
+      if (fullPath.endsWith('.json')) {
+        const parsed = JSON.parse(raw) as { scopeName?: string };
+        expect(parsed.scopeName).toBe(grammar.scopeName);
+      } else {
+        // Vendored XML plist grammar (jebbs/vscode-plantuml, MIT) declares its scope in plist form.
+        expect(raw).toMatch(
+          new RegExp(`<key>scopeName</key>\\s*<string>${grammar.scopeName!.replace('.', '\\.')}</string>`),
+        );
+      }
     }
+
+    const markdownInjection = JSON.parse(
+      fs.readFileSync(path.join(repoRoot, 'syntaxes', 'markdown-plantuml.tmLanguage.json'), 'utf8'),
+    ) as { repository: { 'plantuml-code-block': { patterns: Array<{ patterns: Array<{ include: string }> }> } } };
+    const includes = markdownInjection.repository['plantuml-code-block'].patterns.flatMap((p) =>
+      p.patterns.map((x) => x.include),
+    );
+    expect(includes).toContain('source.wsd');
+
+    expect(fs.readFileSync(path.join(repoRoot, 'THIRD_PARTY_NOTICES.md'), 'utf8')).toContain(
+      'Copyright (c) 2016 jebbs',
+    );
   });
 });

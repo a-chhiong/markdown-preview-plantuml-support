@@ -15,7 +15,7 @@
           "while": "(^|\\G)(?!\\s*([`~]{3,})\\s*$)",
           "contentName": "meta.embedded.block.plantuml",
           "patterns": [
-            { "include": "source.plantuml" }
+            { "include": "source.wsd" }
           ]
         }
       ]

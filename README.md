@@ -27,7 +27,7 @@ A lightweight, **100% offline** companion extension to VS Code's built-in Markdo
 
 | Feature | Details |
 | --- | --- |
-| **Syntax Highlighting** | TextMate highlighting, comment toggling (`'` / `/' ... '/`), and code folding for `.puml` files and `plantuml` / `puml` Markdown code blocks. |
+| **Syntax Highlighting** | TextMate highlighting (grammar vendored from [jebbs/vscode-plantuml](https://github.com/qjebbs/vscode-plantuml), MIT — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), comment toggling (`'` / `/' ... '/`), and code folding for `.puml` files and `plantuml` / `puml` Markdown code blocks. |
 | **Side-by-Side Preview** | Preview `.puml`, `.plantuml`, `.wsd`, `.pu`, and `.iuml` files directly via `Ctrl+K V` / `Cmd+K V`, `Ctrl+Shift+V` / `Cmd+Shift+V`, or the editor title preview button. |
 | **Live Refresh & Includes** | Debounced live updates on `.puml` edits and watched `!include` changes using the same offline TeaVM + `wasm2js` engine. |
 | **Zoom & Export SVG** | Built-in VS Code editor-title toolbar actions (`-`, `100%`, `+`, **Export SVG**, **Show Source**) plus `Ctrl+=` / `Ctrl+-` / `Ctrl+0` shortcuts (`Cmd` on macOS). |
