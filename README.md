@@ -89,7 +89,7 @@ Daily pushes and GitHub Releases are **intentionally separated into two explicit
 ### Step 1 — Daily Push / PR (`ci.yml` + Dependabot)
 - **When it runs:** Every `push` and every `pull_request` targeting `main` (including scheduled Dependabot PRs for `@plantuml/core` and markdown plugin upgrades).
 - **What it does:**
-  1. Runs `npm run typecheck`, `npm run build` (including the post-build Strict-CSP & bundle-size gate), and `npm test` (including `test/engineSmoke.test.ts` against `examples/showcase.md`) on both `ubuntu-latest` and `windows-latest`.
+  1. Runs `npm run typecheck`, `npm run build` (including the post-build Strict-CSP & bundle-size gate), and `npm test` (including `test/engineSmoke.test.ts` against `examples/showcase.md`) on `ubuntu-latest`, `windows-latest`, and `macos-latest`.
   2. Packages a preview `.vsix` and uploads it as the `vsix-preview` GitHub Actions workflow artifact for manual inspection—**without creating any tag or GitHub Release**.
 - **Handling `@plantuml/core` upgrades:** When Dependabot opens an upgrade PR, CI builds `viz-global-nowasm` against the new `@plantuml/core`, validates Strict-CSP & size ceilings, runs the full `examples/showcase.md` smoke suite, and lets you test the downloadable `vsix-preview` artifact before merging.
 

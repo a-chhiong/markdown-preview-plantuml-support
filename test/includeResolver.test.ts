@@ -2,7 +2,11 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { isPathInsideRoot, resolveLocalIncludes } from '../src/plantuml/includeResolver';
+import {
+  isCaseInsensitivePlatform,
+  isPathInsideRoot,
+  resolveLocalIncludes,
+} from '../src/plantuml/includeResolver';
 
 describe('includeResolver', () => {
   const tempDirs: string[] = [];
@@ -160,5 +164,16 @@ describe('includeResolver', () => {
     );
     expect(res.payload.files).toEqual({});
     expect(res.watchedPaths).toEqual([]);
+  });
+
+  it('enables caseInsensitive flag on Windows and macOS hosts', () => {
+    expect(isCaseInsensitivePlatform('win32')).toBe(true);
+    expect(isCaseInsensitivePlatform('darwin')).toBe(true);
+    expect(isCaseInsensitivePlatform('linux')).toBe(false);
+
+    const root = makeTempRoot('puml-case-');
+    fs.writeFileSync(path.join(root, 'shared.puml'), 'participant Shared', 'utf8');
+    const res = resolveLocalIncludes('!include ./shared.puml', path.join(root, 'doc.md'), root);
+    expect(res.payload.caseInsensitive).toBe(isCaseInsensitivePlatform() ? true : undefined);
   });
 });

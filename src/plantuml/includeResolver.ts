@@ -6,7 +6,7 @@ export interface IncludesPayload {
   rootBase: string;
   /** Map of virtual POSIX path (e.g. '/__ws__/examples/shared.puml') -> file contents. */
   files: Record<string, string>;
-  /** True on case-insensitive hosts (Windows) so webview loader can match casing variants. */
+  /** True on case-insensitive hosts (Windows, macOS) so webview loader can match casing variants. */
   caseInsensitive?: boolean;
 }
 
@@ -33,6 +33,13 @@ const LOCAL_THEME_RE = /^\s*!theme\s+([A-Za-z0-9_.-]+)\s+from\s+(.+?)\s*$/i;
 
 function toPosix(relPath: string): string {
   return relPath.split(path.sep).join('/');
+}
+
+/**
+ * Returns true on OS platforms whose default filesystems are case-insensitive (Windows and macOS).
+ */
+export function isCaseInsensitivePlatform(platform: NodeJS.Platform = process.platform): boolean {
+  return platform === 'win32' || platform === 'darwin';
 }
 
 /**
@@ -217,7 +224,7 @@ export function resolveLocalIncludes(
     payload: {
       rootBase,
       files,
-      ...(process.platform === 'win32' ? { caseInsensitive: true } : {}),
+      ...(isCaseInsensitivePlatform() ? { caseInsensitive: true } : {}),
     },
     watchedPaths: [...watchedSet],
   };
