@@ -23,7 +23,6 @@ export interface StandaloneDiagramBlockPayload {
 
 export interface StandaloneHtmlOptions {
   readonly title: string;
-  readonly fileName: string;
   readonly cspSource: string;
   readonly previewCssUri: string;
   readonly previewJsUri: string;
@@ -114,7 +113,6 @@ export function extractPlantUmlBlocks(source: string): string[] {
  */
 export function buildStandalonePreviewHtml(options: StandaloneHtmlOptions): string {
   const escapedTitle = escapeHtml(options.title);
-  const escapedFileName = escapeHtml(options.fileName);
   const csp = [
     "default-src 'none'",
     `img-src ${options.cspSource} data:`,
@@ -145,15 +143,6 @@ export function buildStandalonePreviewHtml(options: StandaloneHtmlOptions): stri
   <link rel="stylesheet" href="${escapeHtml(options.previewCssUri)}" />
 </head>
 <body data-mpk-mode="standalone">
-  <header class="mpk-toolbar" aria-label="PlantUML preview controls">
-    <span class="mpk-toolbar-title" id="mpk-doc-title">${escapedFileName}</span>
-    <div class="mpk-toolbar-actions">
-      <button type="button" class="mpk-btn" id="mpk-zoom-out" title="Zoom out" aria-label="Zoom out">-</button>
-      <button type="button" class="mpk-btn mpk-btn-zoom-reset" id="mpk-zoom-reset" title="Reset zoom">100%</button>
-      <button type="button" class="mpk-btn" id="mpk-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
-      <button type="button" class="mpk-btn mpk-btn-primary" id="mpk-export-svg" title="Export SVG">Export SVG</button>
-    </div>
-  </header>
   <main class="mpk-stage-container" id="mpk-standalone-root">
     ${blocksHtml}
   </main>
@@ -225,7 +214,6 @@ export class PlantUmlStandalonePreviewManager implements vscode.Disposable {
       const blocks = this.buildBlocksPayload(doc);
       panel.webview.html = buildStandalonePreviewHtml({
         title: `Preview ${displayName}`,
-        fileName: displayName,
         cspSource: panel.webview.cspSource,
         previewCssUri: panel.webview
           .asWebviewUri(this.vscodeApi.Uri.joinPath(distUri, 'preview.css'))
@@ -271,6 +259,18 @@ export class PlantUmlStandalonePreviewManager implements vscode.Disposable {
       }
     }
     await this.panel?.webview.postMessage({ type: 'requestExportSvg' });
+  }
+
+  public async zoomIn(): Promise<void> {
+    await this.panel?.webview.postMessage({ type: 'zoom', action: 'in' });
+  }
+
+  public async zoomOut(): Promise<void> {
+    await this.panel?.webview.postMessage({ type: 'zoom', action: 'out' });
+  }
+
+  public async resetZoom(): Promise<void> {
+    await this.panel?.webview.postMessage({ type: 'zoom', action: 'reset' });
   }
 
   public handleDocumentChanged(doc: vscode.TextDocument): void {
@@ -361,7 +361,6 @@ export class PlantUmlStandalonePreviewManager implements vscode.Disposable {
     const blocks = this.buildBlocksPayload(doc);
     await this.panel.webview.postMessage({
       type: 'updateDiagram',
-      fileName: getDocDisplayName(doc),
       blocks,
     });
   }

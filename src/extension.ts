@@ -97,6 +97,15 @@ export function activate(context: vscode.ExtensionContext): {
     vscode.commands.registerCommand('markdownPreviewKit.plantuml.exportSvg', async () => {
       await standalonePreview?.requestExportSvg();
     }),
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.zoomIn', async () => {
+      await standalonePreview?.zoomIn();
+    }),
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.zoomOut', async () => {
+      await standalonePreview?.zoomOut();
+    }),
+    vscode.commands.registerCommand('markdownPreviewKit.plantuml.resetZoom', async () => {
+      await standalonePreview?.resetZoom();
+    }),
   );
 
   context.subscriptions.push(

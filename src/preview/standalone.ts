@@ -79,7 +79,7 @@ export function syncDiagramCards(
 }
 
 /**
- * Initializes standalone PlantUML preview controls, live host messaging, and SVG export
+ * Initializes standalone PlantUML preview messaging, zoom scaling, and SVG export
  * when running inside the dedicated standalone WebviewPanel (`data-mpk-mode="standalone"`).
  */
 export function initStandalonePreview(hydrator: Hydrator, rootDoc: Document = document): void {
@@ -91,12 +91,6 @@ export function initStandalonePreview(hydrator: Hydrator, rootDoc: Document = do
     typeof acquireVsCodeApi === 'function' ? acquireVsCodeApi() : undefined;
 
   const rootEl = rootDoc.getElementById('mpk-standalone-root');
-  const titleEl = rootDoc.getElementById('mpk-doc-title');
-  const zoomInBtn = rootDoc.getElementById('mpk-zoom-in');
-  const zoomOutBtn = rootDoc.getElementById('mpk-zoom-out');
-  const zoomResetBtn = rootDoc.getElementById('mpk-zoom-reset');
-  const exportBtn = rootDoc.getElementById('mpk-export-svg');
-
   let zoom = 1;
 
   function applyZoom(nextZoom: number): void {
@@ -104,39 +98,34 @@ export function initStandalonePreview(hydrator: Hydrator, rootDoc: Document = do
     if (rootEl) {
       rootEl.style.setProperty('zoom', String(zoom));
     }
-    if (zoomResetBtn) {
-      zoomResetBtn.textContent = `${Math.round(zoom * 100)}%`;
-    }
   }
-
-  zoomOutBtn?.addEventListener('click', () => applyZoom(zoom - ZOOM_STEP));
-  zoomInBtn?.addEventListener('click', () => applyZoom(zoom + ZOOM_STEP));
-  zoomResetBtn?.addEventListener('click', () => applyZoom(1));
-
-  function sendExportResult(): void {
-    if (!rootEl || !vscodeApi) {
-      return;
-    }
-    const svgs = collectRenderedSvgs(rootEl);
-    vscodeApi.postMessage({ type: 'exportSvgResult', svgs });
-  }
-
-  exportBtn?.addEventListener('click', sendExportResult);
 
   rootDoc.defaultView?.addEventListener('message', (event: MessageEvent) => {
     if (!event.isTrusted || !isRecord(event.data)) {
       return;
     }
 
+    if (event.data.type === 'zoom') {
+      if (event.data.action === 'in') {
+        applyZoom(zoom + ZOOM_STEP);
+      } else if (event.data.action === 'out') {
+        applyZoom(zoom - ZOOM_STEP);
+      } else if (event.data.action === 'reset') {
+        applyZoom(1);
+      }
+      return;
+    }
+
     if (event.data.type === 'requestExportSvg') {
-      sendExportResult();
+      if (!rootEl || !vscodeApi) {
+        return;
+      }
+      const svgs = collectRenderedSvgs(rootEl);
+      vscodeApi.postMessage({ type: 'exportSvgResult', svgs });
       return;
     }
 
     if (event.data.type === 'updateDiagram' && rootEl) {
-      if (titleEl && typeof event.data.fileName === 'string') {
-        titleEl.textContent = event.data.fileName;
-      }
       const rawBlocks = event.data.blocks;
       if (!Array.isArray(rawBlocks)) {
         return;

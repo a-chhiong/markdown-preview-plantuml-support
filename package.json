@@ -97,9 +97,57 @@
         "title": "Export SVG",
         "category": "PlantUML",
         "icon": "$(export)"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.zoomOut",
+        "title": "Zoom Out",
+        "category": "PlantUML",
+        "icon": "$(zoom-out)"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.resetZoom",
+        "title": "Reset Zoom (100%)",
+        "category": "PlantUML",
+        "icon": "$(screen-normal)"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.zoomIn",
+        "title": "Zoom In",
+        "category": "PlantUML",
+        "icon": "$(zoom-in)"
       }
     ],
     "menus": {
+      "commandPalette": [
+        {
+          "command": "markdownPreviewKit.plantuml.showPreviewToSide",
+          "when": "editorLangId == 'plantuml'"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.showPreview",
+          "when": "editorLangId == 'plantuml'"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.showSource",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.exportSvg",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.zoomOut",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.resetZoom",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.zoomIn",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+        }
+      ],
       "editor/title": [
         {
           "command": "markdownPreviewKit.plantuml.showPreviewToSide",
@@ -108,14 +156,29 @@
           "group": "navigation@1"
         },
         {
-          "command": "markdownPreviewKit.plantuml.exportSvg",
+          "command": "markdownPreviewKit.plantuml.zoomOut",
           "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
           "group": "navigation@1"
         },
         {
-          "command": "markdownPreviewKit.plantuml.showSource",
+          "command": "markdownPreviewKit.plantuml.resetZoom",
           "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
           "group": "navigation@2"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.zoomIn",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
+          "group": "navigation@3"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.exportSvg",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
+          "group": "navigation@4"
+        },
+        {
+          "command": "markdownPreviewKit.plantuml.showSource",
+          "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'",
+          "group": "navigation@5"
         }
       ],
       "editor/context": [
@@ -144,6 +207,24 @@
         "key": "ctrl+shift+v",
         "mac": "cmd+shift+v",
         "when": "!terminalFocus && activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.zoomIn",
+        "key": "ctrl+=",
+        "mac": "cmd+=",
+        "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.zoomOut",
+        "key": "ctrl+-",
+        "mac": "cmd+-",
+        "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
+      },
+      {
+        "command": "markdownPreviewKit.plantuml.resetZoom",
+        "key": "ctrl+0",
+        "mac": "cmd+0",
+        "when": "activeWebviewPanelId == 'markdownPreviewKit.plantumlPreview'"
       }
     ],
     "markdown.markdownItPlugins": true,

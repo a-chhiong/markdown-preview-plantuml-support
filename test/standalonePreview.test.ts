@@ -67,7 +67,6 @@ describe('standalonePreview', () => {
   it('builds Strict-CSP HTML with nonce, escaped titles, and standalone root', () => {
     const html = buildStandalonePreviewHtml({
       title: 'Preview <script>evil</script>.puml',
-      fileName: '<img src=x onerror=alert(1)>.puml',
       cspSource: 'vscode-webview://test',
       previewCssUri: 'vscode-webview://test/dist/preview.css',
       previewJsUri: 'vscode-webview://test/dist/preview.js',
@@ -82,13 +81,13 @@ describe('standalonePreview', () => {
     });
 
     expect(html).toContain('data-mpk-mode="standalone"');
+    expect(html).not.toContain('mpk-toolbar');
     expect(html).toContain(
       "default-src 'none'; img-src vscode-webview://test data:; style-src vscode-webview://test 'unsafe-inline'; font-src vscode-webview://test; script-src 'nonce-abc123nonce=='; object-src 'none'; base-uri 'none'",
     );
     expect(html).not.toContain('unsafe-eval');
     expect(html).not.toContain('wasm-unsafe-eval');
     expect(html).toContain('&lt;script&gt;evil&lt;/script&gt;.puml');
-    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;.puml');
     expect(html).toContain('<script nonce="abc123nonce==" src="vscode-webview://test/dist/preview.js"></script>');
   });
 
@@ -246,9 +245,17 @@ describe('standalonePreview', () => {
     expect(postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
         type: 'updateDiagram',
-        fileName: 'diagram.puml',
+        blocks: expect.any(Array),
       }),
     );
+
+    // Zoom commands forward native editor-title zoom actions to webview.
+    await manager.zoomIn();
+    await manager.zoomOut();
+    await manager.resetZoom();
+    expect(postMessage).toHaveBeenCalledWith({ type: 'zoom', action: 'in' });
+    expect(postMessage).toHaveBeenCalledWith({ type: 'zoom', action: 'out' });
+    expect(postMessage).toHaveBeenCalledWith({ type: 'zoom', action: 'reset' });
 
     // Export SVG flow.
     await manager.requestExportSvg();
