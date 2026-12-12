@@ -53,6 +53,14 @@ Optional integrity verification:
 sha256sum -c markdown-preview-kit-<version>.vsix.sha256
 ```
 
+### Conflicting PlantUML Extensions
+If PlantUML blocks show `No PlantUML server, specify one with "plantuml.server"` instead of rendering offline, another Markdown PlantUML extension (such as `jebbs.plantuml`) is intercepting `plantuml` / `puml` fences first in VS Code's Markdown preview.
+
+Disable or uninstall `jebbs.plantuml` in VS Code (Extensions → `jebbs.plantuml` → **Disable** or **Uninstall**, then reload the window), or via CLI:
+```bash
+code --uninstall-extension jebbs.plantuml
+```
+
 ---
 
 ## Configuration
