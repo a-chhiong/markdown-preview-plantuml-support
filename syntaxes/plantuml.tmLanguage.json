@@ -1,0 +1,159 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PlantUML",
+  "scopeName": "source.plantuml",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#start-end-tags" },
+    { "include": "#preprocessor" },
+    { "include": "#strings" },
+    { "include": "#hyperlinks" },
+    { "include": "#stereotypes" },
+    { "include": "#colors" },
+    { "include": "#variables" },
+    { "include": "#keywords" },
+    { "include": "#arrows" },
+    { "include": "#numbers" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.plantuml",
+          "begin": "/'",
+          "end": "'/"
+        },
+        {
+          "name": "comment.line.apostrophe.plantuml",
+          "match": "^\\s*'.*$"
+        }
+      ]
+    },
+    "start-end-tags": {
+      "patterns": [
+        {
+          "match": "^\\s*(@(?:start|end)[A-Za-z0-9_-]*)\\b(?:\\s+(.*))?$",
+          "captures": {
+            "1": { "name": "keyword.control.directive.plantuml" },
+            "2": { "name": "entity.name.section.plantuml" }
+          }
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "^\\s*(!(?:include(?:_once|_many)?|includesub|startsub|endsub|theme|define|undef|ifdef|ifndef|else|endif|if|elseif|while|endwhile|procedure|function|return|unquoted|local|global|pragma|assert|log))\\b",
+          "captures": {
+            "1": { "name": "keyword.control.preprocessor.plantuml" }
+          }
+        },
+        {
+          "name": "storage.modifier.import.plantuml",
+          "match": "<[A-Za-z0-9_./-]+>"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.plantuml",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.plantuml",
+              "match": "\\\\."
+            },
+            { "include": "#hyperlinks" }
+          ]
+        }
+      ]
+    },
+    "hyperlinks": {
+      "patterns": [
+        {
+          "name": "markup.underline.link.plantuml",
+          "match": "\\[\\[[^\\]]+\\]\\]"
+        }
+      ]
+    },
+    "stereotypes": {
+      "patterns": [
+        {
+          "name": "entity.name.type.stereotype.plantuml",
+          "match": "<<[^>]+>>"
+        }
+      ]
+    },
+    "colors": {
+      "patterns": [
+        {
+          "name": "constant.other.color.rgb-value.plantuml",
+          "match": "(?<![A-Za-z0-9_])#(?:[0-9A-Fa-f]{3,8}|[A-Za-z]+)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.plantuml",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "storage.type.plantuml",
+          "match": "\\b(?i:actor|participant|boundary|control|entity|database|collections|queue|class|interface|abstract|enum|annotation|struct|protocol|exception|metaclass|component|node|cloud|folder|frame|package|namespace|rectangle|card|file|artifact|storage|agent|stack|hexagon|circle|diamond|state|usecase|object|map|json|label|person|system|container)\\b"
+        },
+        {
+          "name": "keyword.control.plantuml",
+          "match": "\\b(?i:title|header|footer|legend|caption|autonumber|newpage|box|alt|else|opt|loop|par|break|critical|group|end|ref|note|hnote|rnote|activate|deactivate|destroy|create|return|if|then|elseif|endif|while|endwhile|repeat|backward|fork|again|split|start|stop|kill|detach|endnote)\\b"
+        },
+        {
+          "name": "keyword.other.plantuml",
+          "match": "\\b(?i:skinparam|style|hide|show|remove|restore|scale|as|of|on|over|left|right|top|bottom|up|down|center|to|from|direction|together|footbox|empty|members|circle|stereotype)\\b"
+        },
+        {
+          "name": "constant.language.boolean.plantuml",
+          "match": "\\b(?i:true|false)\\b"
+        }
+      ]
+    },
+    "arrows": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.plantuml",
+          "match": "(?:<\\|?|(?<![A-Za-z0-9_])(?:\\*|o|\\+|\\^|x))?(?:--+|\\.\\.+|==+|~~+|[-.=~]+\\[[^\\]]+\\][-.=~]*)(?:\\|?>|(?:\\*|o|\\+|\\^|x)(?![A-Za-z0-9_]))?|<\\|?[-.=~]+(?:\\|?>)?|[-.=~]+\\|?>"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.plantuml",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.braces.plantuml",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.definition.parameters.plantuml",
+          "match": "[()\\[\\]]"
+        },
+        {
+          "name": "punctuation.separator.colon.plantuml",
+          "match": ":"
+        }
+      ]
+    }
+  }
+}

@@ -21,5 +21,11 @@
     ["(", ")"],
     ["\"", "\""],
     ["'", "'"]
-  ]
+  ],
+  "folding": {
+    "markers": {
+      "start": "^\\s*(?:@start\\w+|!startsub\\b)",
+      "end": "^\\s*(?:@end\\w+|!endsub\\b)"
+    }
+  }
 }

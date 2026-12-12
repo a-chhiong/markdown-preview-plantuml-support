@@ -261,4 +261,29 @@ describe('standalonePreview', () => {
     expect(watcherManager.activeWatcherCount).toBe(0);
     watcherManager.dispose();
   });
+
+  it('ships valid PlantUML language configuration and TextMate grammars', () => {
+    const repoRoot = path.resolve(__dirname, '..');
+    const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
+      contributes?: {
+        languages?: Array<{ id?: string; configuration?: string }>;
+        grammars?: Array<{ language?: string; scopeName?: string; path?: string; injectTo?: string[] }>;
+      };
+    };
+
+    const langConfig = JSON.parse(
+      fs.readFileSync(path.join(repoRoot, 'language-configuration.json'), 'utf8'),
+    ) as { comments?: { lineComment?: string }; folding?: { markers?: { start?: string; end?: string } } };
+    expect(langConfig.comments?.lineComment).toBe("'");
+    expect(new RegExp(langConfig.folding!.markers!.start!)).toBeInstanceOf(RegExp);
+
+    const grammars = pkg.contributes?.grammars ?? [];
+    expect(grammars).toHaveLength(2);
+    for (const grammar of grammars) {
+      const fullPath = path.join(repoRoot, grammar.path!);
+      expect(fs.existsSync(fullPath)).toBe(true);
+      const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8')) as { scopeName?: string };
+      expect(parsed.scopeName).toBe(grammar.scopeName);
+    }
+  });
 });
